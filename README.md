@@ -128,6 +128,77 @@ A combinação das duas fontes aparece na central de alertas, em que cada alerta
 
 Não é necessário instalar dependências nem executar servidor.
 
+## Planejamento do back-end
+
+> Esta seção descreve apenas o **planejamento futuro**. Nada do que está abaixo foi implementado nesta Sprint.
+
+### Tecnologias previstas
+
+| Tecnologia | Uso previsto |
+|---|---|
+| Python | Linguagem do back-end |
+| FastAPI | Criação dos endpoints que fornecerão os dados ao front-end |
+| HTTPX | Envio das requisições HTTP periódicas para verificar as APIs |
+| SQLite | Armazenamento das APIs cadastradas, métricas, alertas, logs e incidentes |
+| JSON | Formato de troca de dados entre back-end e front-end |
+| JavaScript (Fetch API) | Busca dos dados no back-end para preencher as páginas |
+
+### Responsabilidades do back-end
+
+1. Cadastrar as APIs a serem monitoradas;
+2. Realizar requisições HTTP periódicas para cada API;
+3. Calcular a latência de cada resposta;
+4. Verificar os códigos HTTP retornados;
+5. Coletar os logs das aplicações;
+6. Identificar falhas;
+7. Correlacionar as informações das requisições com os logs;
+8. Classificar os incidentes conforme as regras de negócio;
+9. Gerar alertas;
+10. Armazenar as ocorrências;
+11. Registrar as ações tomadas e as resoluções.
+
+### Fluxo previsto
+
+```text
+APIs bancárias ──(HTTPX)──> Back-end FastAPI ──> SQLite
+Logs das aplicações ──────>       │
+                                  │ JSON
+                                  ▼
+            Front-end (HTML + CSS + JavaScript com Fetch API)
+```
+
+### Endpoints previstos
+
+| Método | Endpoint | Página que usará os dados |
+|---|---|---|
+| GET | `/api/services` | Dashboard e Monitoramento (lista de APIs e status) |
+| GET | `/api/metrics` | Monitoramento (latência, disponibilidade, código HTTP) |
+| GET | `/api/alerts` | Dashboard e Central de alertas |
+| GET | `/api/incidents` | Histórico de incidentes |
+| GET | `/api/logs` | Monitoramento e Central de alertas |
+
+### Preparação do front-end
+
+O front-end atual já foi organizado para facilitar essa integração:
+
+- Cada conjunto de dados está em um bloco próprio (tabela de status, cartões de API, lista de alertas, tabela de incidentes), que poderá ser preenchido com os dados do endpoint correspondente;
+- As classes de status (`verde`, `amarelo`, `vermelho`, `vinho`, `cinza`, `neutro`) são reutilizáveis e poderão ser aplicadas de acordo com a classificação retornada pelo back-end;
+- Os nomes de API, códigos HTTP e identificadores de alertas e incidentes são os mesmos em todas as páginas.
+
+Exemplo de resposta que poderá ser retornada por `GET /api/services`:
+
+```json
+[
+  {
+    "nome": "Pix",
+    "endpoint": "https://api.banco-demo.example/v1/pix",
+    "latencia_ms": 1850,
+    "http": 503,
+    "status": "Indisponível"
+  }
+]
+```
+
 ## Limitações da versão atual
 
 - Os dados são fixos no HTML e fictícios;
