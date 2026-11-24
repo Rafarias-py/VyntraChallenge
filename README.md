@@ -1,4 +1,4 @@
-# Banking Monitor
+# Vyntra
 
 Protótipo acadêmico de uma plataforma de monitoramento de APIs bancárias, desenvolvido para o **Challenge Bradesco** do 1º semestre de Engenharia de Software da FIAP.
 
@@ -6,7 +6,7 @@ Protótipo acadêmico de uma plataforma de monitoramento de APIs bancárias, des
 
 ## Descrição
 
-O Banking Monitor reúne em um único painel informações sobre a disponibilidade e o desempenho de serviços bancários. A interface foi inspirada em ferramentas de monitoramento como Zabbix, Grafana e Uptime Kuma, com foco em um visual simples de painel administrativo.
+A Vyntra reúne em um único painel informações sobre a disponibilidade e o desempenho de serviços bancários. A interface foi inspirada em ferramentas de monitoramento como Zabbix, Grafana e Uptime Kuma, com foco em um visual simples de painel administrativo.
 
 ## Problema identificado
 
