@@ -36,7 +36,7 @@
                 <div class="cards">
                     <article class="card card-vermelho">
                         <h3>Crítica</h3>
-                        <p class="card-numero">1</p>
+                        <p class="card-numero">2</p>
                     </article>
                     <article class="card card-amarelo">
                         <h3>Média</h3>
@@ -51,6 +51,35 @@
 
             <section>
                 <h2>Alertas ativos</h2>
+
+                <article class="card alerta alerta-critica">
+                    <div class="card-topo">
+                        <h3>ALT-004 — Correlação: Pix e pagamentos</h3>
+                        <span class="status vermelho">Crítica</span>
+                    </div>
+                    <dl class="dados">
+                        <dt>Identificador</dt>
+                        <dd>ALT-004</dd>
+                        <dt>APIs afetadas</dt>
+                        <dd>Pix e Pagamentos</dd>
+                        <dt>Descrição do problema</dt>
+                        <dd>Dois sinais ocorreram no mesmo intervalo: o Pix ficou indisponível (HTTP 503) e os pagamentos ficaram lentos (780 ms). Os eventos foram relacionados e indicam possível degradação de um recurso compartilhado.</dd>
+                        <dt>Data e horário</dt>
+                        <dd>24/11/2026 14:29</dd>
+                        <dt>Fontes</dt>
+                        <dd>Requisições HTTP das duas APIs e logs das duas aplicações</dd>
+                        <dt>Eventos relacionados</dt>
+                        <dd>ALT-002 (lentidão em pagamentos) e ALT-003 (Pix indisponível)</dd>
+                        <dt>Possível causa</dt>
+                        <dd>Degradação do banco de dados usado pelos dois serviços (hipótese a confirmar pela equipe).</dd>
+                        <dt>Ação recomendada</dt>
+                        <dd>Verificar a saúde do banco de dados, tratar o Pix como prioridade e acompanhar a latência dos pagamentos até a normalização.</dd>
+                        <dt>Nível de autonomia</dt>
+                        <dd>Pedir aprovação — a ação depende da aprovação do coordenador de operação.</dd>
+                        <dt>Status do incidente</dt>
+                        <dd><span class="status vermelho">Aberto</span> (INC-007)</dd>
+                    </dl>
+                </article>
 
                 <article class="card alerta alerta-critica">
                     <div class="card-topo">
@@ -74,6 +103,8 @@
                         <dd>Indisponibilidade de uma dependência da aplicação.</dd>
                         <dt>Ação recomendada</dt>
                         <dd>Verificar a conectividade com o banco de dados e acionar a equipe responsável.</dd>
+                        <dt>Nível de autonomia</dt>
+                        <dd>Pedir aprovação — a ação só é executada após a aprovação do coordenador de operação.</dd>
                         <dt>Status do incidente</dt>
                         <dd><span class="status vermelho">Aberto</span> (INC-007)</dd>
                     </dl>
@@ -101,6 +132,8 @@
                         <dd>Acúmulo de solicitações na fila de processamento.</dd>
                         <dt>Ação recomendada</dt>
                         <dd>Acompanhar a latência nas próximas verificações e analisar a fila de processamento.</dd>
+                        <dt>Nível de autonomia</dt>
+                        <dd>Recomendar — o sistema sugere a ação e o analista decide se ela será aplicada.</dd>
                         <dt>Status do incidente</dt>
                         <dd><span class="status amarelo">Em análise</span> (INC-006)</dd>
                     </dl>
@@ -128,12 +161,52 @@
                         <dd>Credenciais digitadas incorretamente ou tentativas de acesso indevido.</dd>
                         <dt>Ação recomendada</dt>
                         <dd>Acompanhar o volume de falhas e comunicar a equipe de segurança caso o aumento continue.</dd>
+                        <dt>Nível de autonomia</dt>
+                        <dd>Informar — o alerta é apenas exibido para acompanhamento.</dd>
                         <dt>Status do incidente</dt>
                         <dd><span class="status amarelo">Em análise</span> (INC-005)</dd>
                     </dl>
                 </article>
 
                 <p><a class="link-destaque" href="historico.html">Ver histórico de incidentes</a></p>
+            </section>
+
+            <section>
+                <h2>Níveis de autonomia</h2>
+                <p>Cada alerta indica até onde o sistema pode agir sozinho. Toda ação fica registrada no histórico, com quem a autorizou e o resultado.</p>
+                <div class="tabela-container">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th scope="col">Nível</th>
+                                <th scope="col">O que o sistema faz</th>
+                                <th scope="col">Quando é usado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="status neutro">Informar</span></td>
+                                <td>Exibe o alerta no painel</td>
+                                <td>Gravidade baixa, sem impacto na disponibilidade</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status amarelo">Recomendar</span></td>
+                                <td>Sugere uma ação; o analista decide se aplica</td>
+                                <td>Gravidade média, como lentidão</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status vermelho">Pedir aprovação</span></td>
+                                <td>Prepara a ação e aguarda a aprovação do coordenador de operação</td>
+                                <td>Gravidade crítica em serviços essenciais, como o Pix</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status verde">Executar automaticamente</span></td>
+                                <td>Executa uma ação simples e segura, como reiniciar um serviço, e registra o resultado</td>
+                                <td>Ausência de resposta com solução conhecida e de baixo risco</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </section>
         </main>
     </div>
