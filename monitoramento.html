@@ -26,7 +26,205 @@
         </nav>
 
         <main class="conteudo">
-            <h1>Monitoramento</h1>
+            <section class="titulo-pagina">
+                <h1>Monitoramento</h1>
+                <p>Acompanhamento detalhado de cada API. Etapa <strong>Identificar</strong>: indisponibilidade, lentidão e falhas.</p>
+                <p class="aviso">Dados demonstrativos — endpoints fictícios e última verificação simulada em 24/11/2026 às 14:30.</p>
+            </section>
+
+            <section>
+                <h2>Detalhes das APIs</h2>
+                <div class="cards cards-api">
+                    <article class="card card-api borda-vermelha">
+                        <div class="card-topo">
+                            <h3>API Pix</h3>
+                            <span class="status vermelho">Indisponível</span>
+                        </div>
+                        <p class="endpoint">https://api.banco-demo.example/v1/pix</p>
+                        <p>Recebe e envia pagamentos instantâneos via Pix.</p>
+                        <dl class="dados">
+                            <dt>Latência</dt>
+                            <dd>1850 ms</dd>
+                            <dt>Disponibilidade (24h)</dt>
+                            <dd>97,80%</dd>
+                            <dt>Código HTTP</dt>
+                            <dd>503</dd>
+                            <dt>Falhas de comunicação (24h)</dt>
+                            <dd>37</dd>
+                            <dt>Última verificação</dt>
+                            <dd>24/11/2026 14:30</dd>
+                        </dl>
+                    </article>
+
+                    <article class="card card-api borda-verde">
+                        <div class="card-topo">
+                            <h3>API de autenticação</h3>
+                            <span class="status verde">Operacional</span>
+                        </div>
+                        <p class="endpoint">https://api.banco-demo.example/v1/auth/login</p>
+                        <p>Valida as credenciais dos clientes no acesso aos canais digitais.</p>
+                        <dl class="dados">
+                            <dt>Tempo de resposta</dt>
+                            <dd>120 ms</dd>
+                            <dt>Disponibilidade (24h)</dt>
+                            <dd>99,95%</dd>
+                            <dt>Código HTTP</dt>
+                            <dd>200</dd>
+                            <dt>Tentativas de login (15 min)</dt>
+                            <dd>1.250</dd>
+                            <dt>Falhas de autenticação (15 min)</dt>
+                            <dd>42</dd>
+                            <dt>Última verificação</dt>
+                            <dd>24/11/2026 14:30</dd>
+                        </dl>
+                    </article>
+
+                    <article class="card card-api borda-amarela">
+                        <div class="card-topo">
+                            <h3>API de pagamentos</h3>
+                            <span class="status amarelo">Lentidão</span>
+                        </div>
+                        <p class="endpoint">https://api.banco-demo.example/v1/pagamentos</p>
+                        <p>Processa o pagamento de boletos e contas de consumo.</p>
+                        <dl class="dados">
+                            <dt>Tempo de processamento</dt>
+                            <dd>780 ms</dd>
+                            <dt>Disponibilidade (24h)</dt>
+                            <dd>99,10%</dd>
+                            <dt>Código HTTP</dt>
+                            <dd>200</dd>
+                            <dt>Erros de processamento (24h)</dt>
+                            <dd>6</dd>
+                            <dt>Última verificação</dt>
+                            <dd>24/11/2026 14:30</dd>
+                        </dl>
+                    </article>
+
+                    <article class="card card-api borda-verde">
+                        <div class="card-topo">
+                            <h3>API de transferências</h3>
+                            <span class="status verde">Operacional</span>
+                        </div>
+                        <p class="endpoint">https://api.banco-demo.example/v1/transferencias</p>
+                        <p>Realiza transferências entre contas (TED e transferências internas).</p>
+                        <dl class="dados">
+                            <dt>Tempo de resposta</dt>
+                            <dd>210 ms</dd>
+                            <dt>Disponibilidade (24h)</dt>
+                            <dd>99,90%</dd>
+                            <dt>Código HTTP</dt>
+                            <dd>200</dd>
+                            <dt>Indisponibilidade (24h)</dt>
+                            <dd>Nenhuma registrada</dd>
+                            <dt>Falhas nas operações (24h)</dt>
+                            <dd>2</dd>
+                            <dt>Última verificação</dt>
+                            <dd>24/11/2026 14:30</dd>
+                        </dl>
+                    </article>
+
+                    <article class="card card-api borda-verde">
+                        <div class="card-topo">
+                            <h3>API de consulta de saldo</h3>
+                            <span class="status verde">Operacional</span>
+                        </div>
+                        <p class="endpoint">https://api.banco-demo.example/v1/contas/saldo</p>
+                        <p>Retorna o saldo disponível da conta do cliente.</p>
+                        <dl class="dados">
+                            <dt>Tempo de resposta</dt>
+                            <dd>95 ms</dd>
+                            <dt>Disponibilidade (24h)</dt>
+                            <dd>99,98%</dd>
+                            <dt>Código HTTP</dt>
+                            <dd>200</dd>
+                            <dt>Erros de comunicação (24h)</dt>
+                            <dd>1</dd>
+                            <dt>Última verificação</dt>
+                            <dd>24/11/2026 14:30</dd>
+                        </dl>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Regras de classificação</h2>
+                <p>Critérios usados para classificar o resultado de cada verificação.</p>
+                <div class="tabela-container">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th scope="col">Condição</th>
+                                <th scope="col">Classificação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>HTTP 200 e latência de até 500 ms</td>
+                                <td><span class="status verde">Operacional</span></td>
+                            </tr>
+                            <tr>
+                                <td>HTTP 200 e latência acima de 500 ms até 1000 ms</td>
+                                <td><span class="status amarelo">Atenção</span></td>
+                            </tr>
+                            <tr>
+                                <td>HTTP 200 e latência acima de 1000 ms</td>
+                                <td><span class="status vinho">Alta gravidade</span></td>
+                            </tr>
+                            <tr>
+                                <td>Erro HTTP 500 ou 503</td>
+                                <td><span class="status vermelho">Crítica</span></td>
+                            </tr>
+                            <tr>
+                                <td>Ausência de resposta</td>
+                                <td><span class="status cinza">Indisponível</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Últimos registros de log</h2>
+                <p>Além das requisições HTTP, os logs das aplicações ajudam a entender a origem das falhas.</p>
+                <div class="tabela-container">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th scope="col">Horário</th>
+                                <th scope="col">API</th>
+                                <th scope="col">Nível</th>
+                                <th scope="col">Mensagem</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>24/11/2026 14:28</td>
+                                <td>Pix</td>
+                                <td><span class="status vermelho">ERROR</span></td>
+                                <td class="log">Falha de conexão com o banco de dados</td>
+                            </tr>
+                            <tr>
+                                <td>24/11/2026 14:15</td>
+                                <td>Pagamentos</td>
+                                <td><span class="status amarelo">WARN</span></td>
+                                <td class="log">Tempo de processamento acima do esperado na fila de pagamentos</td>
+                            </tr>
+                            <tr>
+                                <td>24/11/2026 14:05</td>
+                                <td>Autenticação</td>
+                                <td><span class="status amarelo">WARN</span></td>
+                                <td class="log">Aumento de tentativas com credenciais inválidas</td>
+                            </tr>
+                            <tr>
+                                <td>24/11/2026 14:00</td>
+                                <td>Consulta de saldo</td>
+                                <td><span class="status neutro">INFO</span></td>
+                                <td class="log">Verificação de saúde concluída com sucesso</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </main>
     </div>
 
