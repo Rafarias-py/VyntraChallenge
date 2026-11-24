@@ -42,6 +42,17 @@ Centralizar as informações de monitoramento para permitir:
 
 O projeto não utiliza JavaScript, frameworks ou bibliotecas externas.
 
+## Identidade visual
+
+As cores de destaque seguem o logo da Vyntra:
+
+| Cor | Uso |
+|---|---|
+| Azul principal (`#1557C8`) | Links, menu ativo e detalhes do cabeçalho e dos cartões |
+| Azul escuro (`#062456`) | Links ao passar o mouse e endereços dos endpoints |
+| Cinza claro (`#F4F5F7`) e branco (`#FFFFFF`) | Fundo da página e dos cartões |
+| Cinza escuro (`#333333`) | Textos, cabeçalho das tabelas e rodapé |
+
 ## Estrutura de pastas
 
 ```text

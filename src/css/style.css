@@ -14,12 +14,12 @@ body {
 }
 
 a {
-    color: #C8102E;
+    color: #1557C8;
 }
 
 a:hover,
 a:focus {
-    color: #980C23;
+    color: #062456;
 }
 
 h1 {
@@ -47,7 +47,7 @@ section {
     align-items: center;
     padding: 12px 24px;
     background-color: #FFFFFF;
-    border-top: 4px solid #C8102E;
+    border-top: 4px solid #1557C8;
     border-bottom: 1px solid #DDDDDD;
 }
 
@@ -99,11 +99,11 @@ section {
 .menu a:hover,
 .menu a:focus {
     background-color: #F4F5F7;
-    color: #C8102E;
+    color: #1557C8;
 }
 
 .menu a.ativo {
-    background-color: #C8102E;
+    background-color: #1557C8;
     color: #FFFFFF;
     font-weight: bold;
 }
@@ -171,7 +171,7 @@ section {
 }
 
 .etapa {
-    border-top-color: #C8102E;
+    border-top-color: #1557C8;
 }
 
 .etapa p {
@@ -198,7 +198,7 @@ section {
     margin-bottom: 8px;
     font-family: "Courier New", monospace;
     font-size: 14px;
-    color: #980C23;
+    color: #062456;
     word-break: break-all;
 }
 
