@@ -92,7 +92,7 @@ Design System simplificado. Todos os componentes estão em `src/css/style.css` e
 | Cartão de alerta | `.alerta`, `.alerta-critica`, `.alerta-media`, `.alerta-baixa` | Alertas | A borda esquerda colorida indica a gravidade; os campos seguem sempre a mesma ordem |
 | Item de alerta recente | `.alerta-item` | Dashboard | Versão resumida do alerta: gravidade, API, problema e horário |
 | Etiqueta de status | `.status` + cor (`verde`, `amarelo`, `vermelho`, `vinho`, `cinza`, `neutro`) | Todas as páginas | Texto curto dentro de uma pílula colorida; a cor sempre segue a tabela de cores acima |
-| Tabela | `.tabela-container`, `.tabela` | Dashboard, Monitoramento, Alertas e Histórico | Cabeçalho escuro, linha destacada ao passar o mouse e rolagem horizontal própria no celular |
+| Tabela | `.tabela-container`, `.tabela`, `.tabela-larga` | Dashboard, Monitoramento, Alertas e Histórico | Cabeçalho escuro, linha destacada ao passar o mouse e rolagem horizontal própria; `.tabela-larga` garante largura mínima para tabelas com muitas colunas, como a do histórico |
 | Rodapé | `.rodape` | Todas as páginas | Identificação do projeto e aviso de dados fictícios |
 
 ## Estrutura de pastas
