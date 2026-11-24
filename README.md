@@ -18,7 +18,7 @@ Centralizar as informações de monitoramento para permitir:
 
 - **Identificar** situações de indisponibilidade, lentidão ou falhas nas APIs;
 - **Decidir** a gravidade do problema, entendendo a possível causa e a ação recomendada;
-- **Reagir** registrando as ações tomadas e acompanhando cada incidente até a resolução.
+- **Reagir** recomendando ou executando ações conforme o nível de autonomia, registrando quem autorizou e qual foi o resultado de cada incidente.
 
 ## Público-alvo
 
@@ -32,8 +32,8 @@ Centralizar as informações de monitoramento para permitir:
 |---|---|---|
 | Dashboard | `index.html` | Indicadores gerais, tabela de status dos serviços, alertas recentes e resumo das etapas Identificar, Decidir e Reagir |
 | Monitoramento | `monitoramento.html` | Detalhes de cada API (endpoint fictício, status, latência, disponibilidade, código HTTP, última verificação), regras de classificação e últimos logs |
-| Central de alertas | `alertas.html` | Alertas com identificador, gravidade, descrição, log relacionado, possível causa, ação recomendada e status do incidente |
-| Histórico | `historico.html` | Tabela de incidentes anteriores e atuais com gravidade, ação tomada e situação |
+| Central de alertas | `alertas.html` | Alertas com identificador, gravidade, descrição, log relacionado, possível causa, ação recomendada, nível de autonomia e status do incidente; alerta de correlação entre Pix e Pagamentos; tabela dos níveis de autonomia |
+| Histórico | `historico.html` | Tabela de incidentes anteriores e atuais com gravidade, ação tomada, quem autorizou, resultado e situação, incluindo uma ação automática simulada |
 
 ## Tecnologias utilizadas
 
@@ -44,14 +44,56 @@ O projeto não utiliza JavaScript, frameworks ou bibliotecas externas.
 
 ## Identidade visual
 
-As cores de destaque seguem o logo da Vyntra:
+### Referências visuais
 
-| Cor | Uso |
-|---|---|
-| Azul principal (`#1557C8`) | Links, menu ativo e detalhes do cabeçalho e dos cartões |
-| Azul escuro (`#062456`) | Links ao passar o mouse e endereços dos endpoints |
-| Cinza claro (`#F4F5F7`) e branco (`#FFFFFF`) | Fundo da página e dos cartões |
-| Cinza escuro (`#333333`) | Textos, cabeçalho das tabelas e rodapé |
+A interface se inspira em ferramentas de monitoramento como Zabbix, Grafana e Uptime Kuma, sem copiar suas telas. Dessas ferramentas foram aproveitados três padrões conhecidos por equipes de operação:
+
+- **Painel administrativo com menu lateral:** as quatro telas ficam sempre a um clique, sem perder o contexto;
+- **Indicadores em cartões no topo:** o usuário vê primeiro a quantidade de serviços com problema, antes dos detalhes;
+- **Cores de status padronizadas:** verde, amarelo e vermelho são reconhecidos sem precisar ler o texto.
+
+### Cores
+
+| Cor | Uso | Justificativa |
+|---|---|---|
+| Azul principal (`#1557C8`) | Links, menu ativo, faixa do cabeçalho e cartões das etapas | Cor da marca Vyntra, retirada do logo; o azul transmite confiança e estabilidade, adequado a um serviço financeiro, e não se confunde com as cores de status |
+| Azul escuro (`#062456`) | Links ao passar o mouse e endereços dos endpoints | Tom do nome no logo; dá destaque sem competir com os alertas |
+| Cinza claro (`#F4F5F7`) e branco (`#FFFFFF`) | Fundo da página e dos cartões | Fundo claro e neutro deixa as cores de status em evidência e reduz o cansaço em uso prolongado |
+| Cinza escuro (`#333333`) | Textos, cabeçalho das tabelas e rodapé | Alto contraste com o fundo claro, sem a dureza do preto puro |
+| Verde (`#28A745`) | Operacional, resolvido | Convenção de "tudo certo" |
+| Amarelo (`#FFC107`) | Atenção, gravidade média, em análise | Convenção de "acompanhar"; usado com texto escuro para manter a leitura |
+| Vermelho (`#DC3545`) e vermelho escuro (`#980C23`) | Crítica, indisponível, aberto e alta gravidade | Convenção de "agir agora"; reservado para problemas, nunca para decoração |
+
+### Tipografia
+
+| Elemento | Fonte e tamanho | Justificativa |
+|---|---|---|
+| Textos gerais | Arial (alternativas Helvetica e sans-serif), 16 px | Fonte do próprio sistema: carrega sem bibliotecas externas e é legível em telas pequenas |
+| Títulos | Arial em negrito: `h1` 28 px, `h2` 20 px, `h3` 16 px | Tamanhos diferentes deixam clara a hierarquia página → seção → item |
+| Números dos indicadores | Arial em negrito, 36 px | O número é a informação principal do cartão e precisa ser lido de longe |
+| Tabelas e etiquetas | 13 a 15 px | Mantém tabelas largas legíveis sem rolagem excessiva |
+| Endpoints e logs | Courier New (monoespaçada), 14 px | Diferencia dados técnicos do texto comum, como em um terminal |
+
+### Organização da informação
+
+Todas as páginas seguem a mesma ordem: título e propósito da página → aviso de dados demonstrativos → indicadores resumidos → detalhes (tabelas ou cartões). Assim, o usuário vê primeiro o que está errado e depois investiga.
+
+## Componentes e padrões de uso
+
+Design System simplificado. Todos os componentes estão em `src/css/style.css` e são reutilizados em todas as páginas.
+
+| Componente | Classe | Onde aparece | Padrão de uso |
+|---|---|---|---|
+| Cabeçalho | `.cabecalho`, `.marca` | Todas as páginas | Logo e nome da Vyntra; o logo leva ao dashboard |
+| Menu | `.menu`, `.ativo` | Todas as páginas | Lateral no computador e em grade no celular; a página atual fica destacada em azul |
+| Aviso | `.aviso` | Topo de cada página | Indica que os dados são demonstrativos; não é usado para alertas |
+| Cartão de indicador | `.card`, `.card-numero` | Dashboard, Alertas e Histórico | Um número por cartão; a borda superior colorida (`.card-verde`, `.card-amarelo`, `.card-vermelho`) indica o tipo |
+| Cartão de API | `.card-api`, `.endpoint`, `.dados` | Monitoramento | Nome e status no topo, endpoint, descrição e lista de métricas |
+| Cartão de alerta | `.alerta`, `.alerta-critica`, `.alerta-media`, `.alerta-baixa` | Alertas | A borda esquerda colorida indica a gravidade; os campos seguem sempre a mesma ordem |
+| Item de alerta recente | `.alerta-item` | Dashboard | Versão resumida do alerta: gravidade, API, problema e horário |
+| Etiqueta de status | `.status` + cor (`verde`, `amarelo`, `vermelho`, `vinho`, `cinza`, `neutro`) | Todas as páginas | Texto curto dentro de uma pílula colorida; a cor sempre segue a tabela de cores acima |
+| Tabela | `.tabela-container`, `.tabela` | Dashboard, Monitoramento, Alertas e Histórico | Cabeçalho escuro, linha destacada ao passar o mouse e rolagem horizontal própria no celular |
+| Rodapé | `.rodape` | Todas as páginas | Identificação do projeto e aviso de dados fictícios |
 
 ## Estrutura de pastas
 
@@ -114,6 +156,21 @@ Os alertas usam três níveis de gravidade:
 - **Média:** classificação **Atenção** (lentidão entre 500 ms e 1000 ms);
 - **Crítica:** classificações **Alta gravidade**, **Crítica** ou **Indisponível**.
 
+### Correlação de eventos
+
+Quando duas APIs apresentam problemas no mesmo intervalo de tempo e os logs apontam a mesma dependência, os eventos são relacionados em um único alerta de correlação, com gravidade igual à do evento mais grave.
+
+Exemplo demonstrativo (ALT-004): o Pix fica indisponível (HTTP 503, log de falha de conexão com o banco de dados) e os pagamentos ficam lentos (780 ms) no mesmo período → os eventos são relacionados → possível degradação do banco de dados usado pelos dois serviços → recomendação de ação → registro no incidente INC-007.
+
+### Níveis de autonomia
+
+| Nível | O que o sistema faz | Quando é usado |
+|---|---|---|
+| Informar | Exibe o alerta no painel | Gravidade baixa, sem impacto na disponibilidade |
+| Recomendar | Sugere uma ação; o analista decide se aplica | Gravidade média, como lentidão |
+| Pedir aprovação | Prepara a ação e aguarda a aprovação do coordenador de operação | Gravidade crítica em serviços essenciais, como o Pix |
+| Executar automaticamente | Executa uma ação simples e segura, como reiniciar um serviço, e registra o resultado | Ausência de resposta com solução conhecida e de baixo risco |
+
 Nesta versão as regras são apenas representadas visualmente; elas não são executadas automaticamente.
 
 ## Fontes de informação
@@ -124,6 +181,22 @@ O monitoramento considera duas fontes, ambas simuladas nesta versão:
 2. **Logs das aplicações:** mensagens de erro e de aviso que ajudam a explicar a causa do problema (exemplo: `ERROR: falha de conexão com o banco de dados`).
 
 A combinação das duas fontes aparece na central de alertas, em que cada alerta indica o código HTTP observado e o log relacionado.
+
+## Segurança, permissões e rastreabilidade
+
+Nesta versão não há login. A interface já mostra, com dados simulados, como as decisões ficam registradas: cada incidente do histórico informa a ação tomada, **quem a autorizou** (analista, coordenador ou o próprio sistema, no caso de ação automática) e **qual foi o resultado**.
+
+Para as próximas etapas, está previsto:
+
+| Perfil | Permissões previstas |
+|---|---|
+| Visualizador | Consultar o dashboard, os alertas e o histórico |
+| Analista de operação | Tudo do visualizador, além de aplicar ações recomendadas e registrar observações |
+| Coordenador de operação | Tudo do analista, além de aprovar ações críticas e configurar os níveis de autonomia |
+
+- Acesso com login individual, para que cada ação fique ligada a uma pessoa;
+- Registro de cada evento, da decisão tomada, de quem autorizou, do horário e do resultado;
+- Ações automáticas limitadas a operações de baixo risco, sempre registradas no histórico.
 
 ## Como executar o projeto
 
@@ -166,7 +239,8 @@ Não é necessário instalar dependências nem executar servidor.
 8. Classificar os incidentes conforme as regras de negócio;
 9. Gerar alertas;
 10. Armazenar as ocorrências;
-11. Registrar as ações tomadas e as resoluções.
+11. Registrar as ações tomadas e as resoluções;
+12. Aplicar o nível de autonomia de cada alerta e registrar quem autorizou cada ação.
 
 ### Fluxo previsto
 
@@ -215,8 +289,9 @@ Exemplo de resposta que poderá ser retornada por `GET /api/services`:
 - Os dados são fixos no HTML e fictícios;
 - Não há atualização automática das informações;
 - Não há back-end, banco de dados ou integração com APIs reais;
-- As regras de negócio são apenas representadas visualmente;
-- Não há autenticação de usuários nem filtros de pesquisa.
+- As regras de negócio, a correlação de eventos e os níveis de autonomia são apenas representados visualmente;
+- Aprovações e ações automáticas são simuladas; nenhuma ação é executada de verdade;
+- Não há autenticação de usuários, perfis de acesso nem filtros de pesquisa.
 
 ## Integrantes do grupo
 
