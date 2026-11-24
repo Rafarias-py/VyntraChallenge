@@ -26,7 +26,116 @@
         </nav>
 
         <main class="conteudo">
-            <h1>Central de alertas</h1>
+            <section class="titulo-pagina">
+                <h1>Central de alertas</h1>
+                <p>Etapa <strong>Decidir</strong>: classificação da gravidade, possível causa e ação recomendada para cada problema identificado.</p>
+                <p class="aviso">Alertas demonstrativos gerados a partir de dados simulados.</p>
+            </section>
+
+            <section>
+                <h2>Alertas por gravidade</h2>
+                <div class="cards">
+                    <article class="card card-vermelho">
+                        <h3>Crítica</h3>
+                        <p class="card-numero">1</p>
+                    </article>
+                    <article class="card card-amarelo">
+                        <h3>Média</h3>
+                        <p class="card-numero">1</p>
+                    </article>
+                    <article class="card">
+                        <h3>Baixa</h3>
+                        <p class="card-numero">1</p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Alertas ativos</h2>
+
+                <article class="card alerta alerta-critica">
+                    <div class="card-topo">
+                        <h3>ALT-003 — API Pix: serviço indisponível</h3>
+                        <span class="status vermelho">Crítica</span>
+                    </div>
+                    <dl class="dados">
+                        <dt>Identificador</dt>
+                        <dd>ALT-003</dd>
+                        <dt>API afetada</dt>
+                        <dd>Pix</dd>
+                        <dt>Descrição do problema</dt>
+                        <dd>Serviço indisponível. As requisições retornam HTTP 503 com latência de 1850 ms.</dd>
+                        <dt>Data e horário</dt>
+                        <dd>24/11/2026 14:28</dd>
+                        <dt>Fontes</dt>
+                        <dd>Requisição HTTP (código 503) e log da aplicação</dd>
+                        <dt>Log relacionado</dt>
+                        <dd class="log">ERROR: falha de conexão com o banco de dados</dd>
+                        <dt>Possível causa</dt>
+                        <dd>Indisponibilidade de uma dependência da aplicação.</dd>
+                        <dt>Ação recomendada</dt>
+                        <dd>Verificar a conectividade com o banco de dados e acionar a equipe responsável.</dd>
+                        <dt>Status do incidente</dt>
+                        <dd><span class="status vermelho">Aberto</span> (INC-007)</dd>
+                    </dl>
+                </article>
+
+                <article class="card alerta alerta-media">
+                    <div class="card-topo">
+                        <h3>ALT-002 — API de pagamentos: lentidão</h3>
+                        <span class="status amarelo">Média</span>
+                    </div>
+                    <dl class="dados">
+                        <dt>Identificador</dt>
+                        <dd>ALT-002</dd>
+                        <dt>API afetada</dt>
+                        <dd>Pagamentos</dd>
+                        <dt>Descrição do problema</dt>
+                        <dd>Tempo de processamento de 780 ms, acima do limite de 500 ms (classificação: Atenção).</dd>
+                        <dt>Data e horário</dt>
+                        <dd>24/11/2026 14:15</dd>
+                        <dt>Fontes</dt>
+                        <dd>Requisição HTTP (código 200) e log da aplicação</dd>
+                        <dt>Log relacionado</dt>
+                        <dd class="log">WARN: tempo de processamento acima do esperado na fila de pagamentos</dd>
+                        <dt>Possível causa</dt>
+                        <dd>Acúmulo de solicitações na fila de processamento.</dd>
+                        <dt>Ação recomendada</dt>
+                        <dd>Acompanhar a latência nas próximas verificações e analisar a fila de processamento.</dd>
+                        <dt>Status do incidente</dt>
+                        <dd><span class="status amarelo">Em análise</span> (INC-006)</dd>
+                    </dl>
+                </article>
+
+                <article class="card alerta alerta-baixa">
+                    <div class="card-topo">
+                        <h3>ALT-001 — API de autenticação: aumento de falhas</h3>
+                        <span class="status neutro">Baixa</span>
+                    </div>
+                    <dl class="dados">
+                        <dt>Identificador</dt>
+                        <dd>ALT-001</dd>
+                        <dt>API afetada</dt>
+                        <dd>Autenticação</dd>
+                        <dt>Descrição do problema</dt>
+                        <dd>42 falhas de autenticação em 1.250 tentativas de login nos últimos 15 minutos. O serviço segue operacional.</dd>
+                        <dt>Data e horário</dt>
+                        <dd>24/11/2026 14:05</dd>
+                        <dt>Fontes</dt>
+                        <dd>Log da aplicação</dd>
+                        <dt>Log relacionado</dt>
+                        <dd class="log">WARN: aumento de tentativas com credenciais inválidas</dd>
+                        <dt>Possível causa</dt>
+                        <dd>Credenciais digitadas incorretamente ou tentativas de acesso indevido.</dd>
+                        <dt>Ação recomendada</dt>
+                        <dd>Acompanhar o volume de falhas e comunicar a equipe de segurança caso o aumento continue.</dd>
+                        <dt>Status do incidente</dt>
+                        <dd><span class="status amarelo">Em análise</span> (INC-005)</dd>
+                    </dl>
+                </article>
+
+                <p><a class="link-destaque" href="historico.html">Ver histórico de incidentes</a></p>
+            </section>
         </main>
     </div>
 
