@@ -26,7 +26,125 @@
         </nav>
 
         <main class="conteudo">
-            <h1>Histórico de incidentes</h1>
+            <section class="titulo-pagina">
+                <h1>Histórico de incidentes</h1>
+                <p>Etapa <strong>Reagir</strong>: registro das ocorrências, das ações tomadas e da situação de cada incidente.</p>
+                <p class="aviso">Todos os registros são demonstrativos.</p>
+            </section>
+
+            <section>
+                <h2>Resumo do período</h2>
+                <div class="cards">
+                    <article class="card">
+                        <h3>Total de incidentes</h3>
+                        <p class="card-numero">7</p>
+                    </article>
+                    <article class="card card-vermelho">
+                        <h3>Abertos</h3>
+                        <p class="card-numero">1</p>
+                    </article>
+                    <article class="card card-amarelo">
+                        <h3>Em análise</h3>
+                        <p class="card-numero">2</p>
+                    </article>
+                    <article class="card card-verde">
+                        <h3>Resolvidos</h3>
+                        <p class="card-numero">4</p>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>Ocorrências registradas</h2>
+                <div class="tabela-container">
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th scope="col">Incidente</th>
+                                <th scope="col">Data</th>
+                                <th scope="col">Horário</th>
+                                <th scope="col">API afetada</th>
+                                <th scope="col">Problema identificado</th>
+                                <th scope="col">Gravidade</th>
+                                <th scope="col">Ação tomada</th>
+                                <th scope="col">Situação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>INC-007</td>
+                                <td>24/11/2026</td>
+                                <td>14:28</td>
+                                <td>Pix</td>
+                                <td>Serviço indisponível (HTTP 503) por falha de conexão com o banco de dados</td>
+                                <td><span class="status vermelho">Crítica</span></td>
+                                <td>Equipe responsável acionada</td>
+                                <td><span class="status vermelho">Aberto</span></td>
+                            </tr>
+                            <tr>
+                                <td>INC-006</td>
+                                <td>24/11/2026</td>
+                                <td>14:15</td>
+                                <td>Pagamentos</td>
+                                <td>Lentidão no processamento (780 ms)</td>
+                                <td><span class="status amarelo">Média</span></td>
+                                <td>Análise da fila de processamento</td>
+                                <td><span class="status amarelo">Em análise</span></td>
+                            </tr>
+                            <tr>
+                                <td>INC-005</td>
+                                <td>24/11/2026</td>
+                                <td>14:05</td>
+                                <td>Autenticação</td>
+                                <td>Aumento de falhas de autenticação</td>
+                                <td><span class="status neutro">Baixa</span></td>
+                                <td>Acompanhamento do volume de falhas</td>
+                                <td><span class="status amarelo">Em análise</span></td>
+                            </tr>
+                            <tr>
+                                <td>INC-004</td>
+                                <td>18/11/2026</td>
+                                <td>15:47</td>
+                                <td>Autenticação</td>
+                                <td>Ausência de resposta durante 4 minutos</td>
+                                <td><span class="status vermelho">Crítica</span></td>
+                                <td>Reinício do serviço e verificação dos logs</td>
+                                <td><span class="status verde">Resolvido</span></td>
+                            </tr>
+                            <tr>
+                                <td>INC-003</td>
+                                <td>12/11/2026</td>
+                                <td>10:05</td>
+                                <td>Transferências</td>
+                                <td>Tempo de resposta de 1320 ms</td>
+                                <td><span class="status amarelo">Média</span></td>
+                                <td>Redistribuição das requisições entre servidores</td>
+                                <td><span class="status verde">Resolvido</span></td>
+                            </tr>
+                            <tr>
+                                <td>INC-002</td>
+                                <td>07/11/2026</td>
+                                <td>19:22</td>
+                                <td>Pagamentos</td>
+                                <td>Erro HTTP 500 no processamento de pagamentos</td>
+                                <td><span class="status vermelho">Crítica</span></td>
+                                <td>Correção de configuração e reprocessamento das solicitações</td>
+                                <td><span class="status verde">Resolvido</span></td>
+                            </tr>
+                            <tr>
+                                <td>INC-001</td>
+                                <td>03/11/2026</td>
+                                <td>08:40</td>
+                                <td>Consulta de saldo</td>
+                                <td>Erros de comunicação intermitentes</td>
+                                <td><span class="status neutro">Baixa</span></td>
+                                <td>Monitoramento reforçado até a normalização</td>
+                                <td><span class="status verde">Resolvido</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </main>
     </div>
 
