@@ -64,11 +64,6 @@ section {
     font-weight: bold;
 }
 
-.cabecalho-info {
-    font-size: 14px;
-    color: #666666;
-}
-
 /* 3. Menu de navegação */
 .layout {
     display: flex;
