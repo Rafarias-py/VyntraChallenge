@@ -232,6 +232,127 @@ section {
     font-weight: bold;
 }
 
+/* 6. Tabelas */
+.tabela-container {
+    overflow-x: auto;
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.tabela th,
+.tabela td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+.tabela th {
+    font-size: 14px;
+    color: #FFFFFF;
+    background-color: #333333;
+}
+
+.tabela tbody tr:hover {
+    background-color: #F4F5F7;
+}
+
+.tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.log {
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+}
+
+/* 7. Status e alertas */
+.status {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    border-radius: 12px;
+}
+
+.verde {
+    color: #FFFFFF;
+    background-color: #28A745;
+}
+
+.amarelo {
+    color: #333333;
+    background-color: #FFC107;
+}
+
+.vermelho {
+    color: #FFFFFF;
+    background-color: #DC3545;
+}
+
+.vinho {
+    color: #FFFFFF;
+    background-color: #980C23;
+}
+
+.cinza {
+    color: #FFFFFF;
+    background-color: #333333;
+}
+
+.neutro {
+    color: #333333;
+    background-color: #E2E4E8;
+}
+
+.lista-alertas {
+    list-style: none;
+}
+
+.alerta-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-radius: 8px;
+}
+
+.horario {
+    display: block;
+    font-size: 13px;
+    color: #666666;
+}
+
+.alerta {
+    margin-bottom: 16px;
+}
+
+.alerta-critica {
+    border-left: 6px solid #DC3545;
+}
+
+.alerta-media {
+    border-left: 6px solid #FFC107;
+}
+
+.alerta-baixa {
+    border-left: 6px solid #999999;
+}
+
+.alerta .dados {
+    grid-template-columns: 200px 1fr;
+}
+
 /* 8. Rodapé */
 .rodape {
     padding: 20px 24px;
