@@ -297,7 +297,7 @@ Exemplo de resposta que poderá ser retornada por `GET /api/services`:
 
 | Nome | RM |
 |---|---|
-| _preencher_ | _preencher_ |
+| Gabriel Morne | RM 575867 |
 | _preencher_ | _preencher_ |
 | _preencher_ | _preencher_ |
 | _preencher_ | _preencher_ |
