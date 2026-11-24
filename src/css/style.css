@@ -137,7 +137,7 @@ section {
 /* 5. Cartões */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     gap: 16px;
 }
 
@@ -255,6 +255,7 @@ section {
 
 .tabela th {
     font-size: 14px;
+    white-space: nowrap;
     color: #FFFFFF;
     background-color: #333333;
 }
@@ -407,16 +408,22 @@ section {
     }
 
     .menu ul {
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
     }
 
     .menu a {
         padding: 8px 10px;
         font-size: 14px;
+        text-align: center;
     }
 
     .cards {
         grid-template-columns: 1fr 1fr;
+    }
+
+    .cards-api {
+        grid-template-columns: 1fr;
     }
 
     .card {
@@ -453,7 +460,7 @@ section {
     }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 340px) {
     .cards {
         grid-template-columns: 1fr;
     }
