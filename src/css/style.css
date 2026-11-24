@@ -4,3 +4,239 @@
     padding: 0;
     box-sizing: border-box;
 }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333333;
+    background-color: #F4F5F7;
+}
+
+a {
+    color: #C8102E;
+}
+
+a:hover,
+a:focus {
+    color: #980C23;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+section {
+    margin-bottom: 32px;
+}
+
+/* 2. Cabeçalho */
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 24px;
+    background-color: #FFFFFF;
+    border-top: 4px solid #C8102E;
+    border-bottom: 1px solid #DDDDDD;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #333333;
+}
+
+.marca-nome {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cabecalho-info {
+    font-size: 14px;
+    color: #666666;
+}
+
+/* 3. Menu de navegação */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 140px);
+}
+
+.menu {
+    width: 220px;
+    flex-shrink: 0;
+    padding: 24px 16px;
+    background-color: #FFFFFF;
+    border-right: 1px solid #DDDDDD;
+}
+
+.menu ul {
+    list-style: none;
+}
+
+.menu a {
+    display: block;
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    color: #333333;
+    text-decoration: none;
+}
+
+.menu a:hover,
+.menu a:focus {
+    background-color: #F4F5F7;
+    color: #C8102E;
+}
+
+.menu a.ativo {
+    background-color: #C8102E;
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+/* 4. Conteúdo principal */
+.conteudo {
+    flex: 1;
+    padding: 32px;
+    min-width: 0;
+}
+
+.titulo-pagina p {
+    color: #555555;
+}
+
+.aviso {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 6px 12px;
+    font-size: 14px;
+    background-color: #FFF8E1;
+    border-left: 4px solid #FFC107;
+}
+
+.link-destaque {
+    display: inline-block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+/* 5. Cartões */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    padding: 20px;
+    background-color: #FFFFFF;
+    border: 1px solid #DDDDDD;
+    border-top: 4px solid #333333;
+    border-radius: 8px;
+}
+
+.card h3 {
+    color: #555555;
+}
+
+.card-numero {
+    font-size: 36px;
+    font-weight: bold;
+}
+
+.card-verde {
+    border-top-color: #28A745;
+}
+
+.card-amarelo {
+    border-top-color: #FFC107;
+}
+
+.card-vermelho {
+    border-top-color: #DC3545;
+}
+
+.etapa {
+    border-top-color: #C8102E;
+}
+
+.etapa p {
+    margin: 8px 0 12px;
+}
+
+.cards-api {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+.card-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.card-topo h3 {
+    color: #333333;
+}
+
+.endpoint {
+    margin-bottom: 8px;
+    font-family: "Courier New", monospace;
+    font-size: 14px;
+    color: #980C23;
+    word-break: break-all;
+}
+
+.borda-verde {
+    border-top-color: #28A745;
+}
+
+.borda-amarela {
+    border-top-color: #FFC107;
+}
+
+.borda-vermelha {
+    border-top-color: #DC3545;
+}
+
+.dados {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #EEEEEE;
+    font-size: 14px;
+}
+
+.dados dt {
+    color: #666666;
+}
+
+.dados dd {
+    font-weight: bold;
+}
+
+/* 8. Rodapé */
+.rodape {
+    padding: 20px 24px;
+    font-size: 14px;
+    text-align: center;
+    color: #FFFFFF;
+    background-color: #333333;
+}
