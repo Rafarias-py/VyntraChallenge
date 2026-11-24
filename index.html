@@ -7,8 +7,122 @@
     <link rel="stylesheet" href="src/css/style.css">
 </head>
 <body>
-    <main>
-        <h1>Dashboard</h1>
+    <main class="conteudo">
+        <section class="titulo-pagina">
+            <h1>Dashboard</h1>
+            <p>Visão geral da disponibilidade e do desempenho das APIs bancárias monitoradas.</p>
+            <p class="aviso">Dados demonstrativos — última atualização simulada em 24/11/2026 às 14:30.</p>
+        </section>
+
+        <section>
+            <h2>Resumo dos serviços</h2>
+            <div class="cards">
+                <article class="card">
+                    <h3>APIs monitoradas</h3>
+                    <p class="card-numero">5</p>
+                </article>
+                <article class="card card-verde">
+                    <h3>Operacionais</h3>
+                    <p class="card-numero">3</p>
+                </article>
+                <article class="card card-amarelo">
+                    <h3>Com lentidão</h3>
+                    <p class="card-numero">1</p>
+                </article>
+                <article class="card card-vermelho">
+                    <h3>Indisponíveis</h3>
+                    <p class="card-numero">1</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+            <h2>Status dos serviços</h2>
+            <div class="tabela-container">
+                <table class="tabela">
+                    <thead>
+                        <tr>
+                            <th scope="col">API</th>
+                            <th scope="col">Latência</th>
+                            <th scope="col">HTTP</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Pix</td>
+                            <td>1850 ms</td>
+                            <td>503</td>
+                            <td><span class="status vermelho">Indisponível</span></td>
+                        </tr>
+                        <tr>
+                            <td>Autenticação</td>
+                            <td>120 ms</td>
+                            <td>200</td>
+                            <td><span class="status verde">Operacional</span></td>
+                        </tr>
+                        <tr>
+                            <td>Pagamentos</td>
+                            <td>780 ms</td>
+                            <td>200</td>
+                            <td><span class="status amarelo">Lentidão</span></td>
+                        </tr>
+                        <tr>
+                            <td>Transferências</td>
+                            <td>210 ms</td>
+                            <td>200</td>
+                            <td><span class="status verde">Operacional</span></td>
+                        </tr>
+                        <tr>
+                            <td>Consulta de saldo</td>
+                            <td>95 ms</td>
+                            <td>200</td>
+                            <td><span class="status verde">Operacional</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Alertas recentes</h2>
+            <ul class="lista-alertas">
+                <li class="alerta-item alerta-critica">
+                    <span class="status vermelho">Crítica</span>
+                    <p><strong>Pix</strong> — serviço indisponível (HTTP 503). <span class="horario">24/11/2026 14:28</span></p>
+                </li>
+                <li class="alerta-item alerta-media">
+                    <span class="status amarelo">Média</span>
+                    <p><strong>Pagamentos</strong> — latência de 780 ms, acima do limite de 500 ms. <span class="horario">24/11/2026 14:15</span></p>
+                </li>
+                <li class="alerta-item alerta-baixa">
+                    <span class="status neutro">Baixa</span>
+                    <p><strong>Autenticação</strong> — aumento de falhas de autenticação. <span class="horario">24/11/2026 14:05</span></p>
+                </li>
+            </ul>
+            <p><a class="link-destaque" href="alertas.html">Ver todos os alertas</a></p>
+        </section>
+
+        <section>
+            <h2>Como o monitoramento funciona</h2>
+            <div class="cards cards-etapas">
+                <article class="card etapa">
+                    <h3>1. Identificar</h3>
+                    <p>Detecta indisponibilidade, lentidão e falhas a partir das requisições HTTP e dos logs das aplicações.</p>
+                    <a href="monitoramento.html">Acessar monitoramento</a>
+                </article>
+                <article class="card etapa">
+                    <h3>2. Decidir</h3>
+                    <p>Classifica a gravidade do problema, aponta a possível causa e recomenda uma ação.</p>
+                    <a href="alertas.html">Acessar central de alertas</a>
+                </article>
+                <article class="card etapa">
+                    <h3>3. Reagir</h3>
+                    <p>Registra as ações tomadas e acompanha a situação de cada incidente até a resolução.</p>
+                    <a href="historico.html">Acessar histórico</a>
+                </article>
+            </div>
+        </section>
     </main>
 </body>
 </html>
