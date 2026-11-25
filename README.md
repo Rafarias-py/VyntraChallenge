@@ -200,18 +200,6 @@ Para as próximas etapas, está previsto:
 
 ## Como executar o projeto
 
-1. Baixe ou clone o repositório:
-
-   ```bash
-   git clone URL_DO_REPOSITORIO
-   ```
-
-2. Abra a pasta do projeto.
-3. Abra o arquivo `index.html` em um navegador (Chrome, Edge ou Firefox).
-4. Use o menu para navegar entre as páginas.
-
-Não é necessário instalar dependências nem executar servidor.
-
 ## Planejamento do back-end
 
 > Esta seção descreve apenas o **planejamento futuro**. Nada do que está abaixo foi implementado nesta Sprint.
@@ -298,11 +286,9 @@ Exemplo de resposta que poderá ser retornada por `GET /api/services`:
 | Nome | RM |
 |---|---|
 | Gabriel Morone | RM 575867 |
-| _preencher_ | _preencher_ |
-| _preencher_ | _preencher_ |
-| _preencher_ | _preencher_ |
-| _preencher_ | _preencher_ |
+| | |
+| | |
+| | |
+| | |
 
-## Declaração de assistência
 
-_Preencher conforme as regras acadêmicas da FIAP sobre uso de ferramentas de apoio no desenvolvimento do projeto._
