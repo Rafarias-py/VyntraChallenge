@@ -285,10 +285,10 @@ Exemplo de resposta que poderá ser retornada por `GET /api/services`:
 
 | Nome | RM |
 |---|---|
-| Gabriel Morone | RM 575867 |
-| Mateus Santana dos Santos Figueredo | RM 575123 |
-| Felipe Souza Dantas |RM 575811 |
-|Gustavo Batista de Oliveira Santos |RM 576911 |
-| | |
+| Gabriel Morone | RM 575867|
+| Mateus Santana dos Santos Figueredo| RM 575123 |
+| Felipe Souza Dantas |RM 575811|
+| Gustavo Batista de Oliveira Santos|RM 576911 |
+| Rafael Farias Feitosa | RM 576487 |
 
 
